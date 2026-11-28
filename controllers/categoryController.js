@@ -52,9 +52,30 @@ module.exports = (categoryManager) => {
     }
   };
 
+  const showEditCategoryForm = async (req, res) => {
+    try {
+      const id = req.params.id;
+
+      const category = await categoryManager.getCategoryById(id);
+
+      if (!category) {
+        return res.status(404).send("Category not found");
+      }
+
+      res.render("categories/edit", {
+        category: category,
+      });
+    } catch (error) {
+      console.error("Error displaying edit category:", error);
+
+      res.status(500).send("Unable to display edit category");
+    }
+  };
+
   return {
     showNewCategoryForm,
     addCategory,
     showCategory,
+    showEditCategoryForm,
   };
 };
