@@ -1,64 +1,135 @@
-<div class="category-details">
+<!DOCTYPE html>
+<html lang="en">
 
-  <!-- Category name -->
-  <h1><%= category.name %></h1>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- Category description -->
-  <div class="category-description">
+  <title><%= category.name %> | FreshStock</title>
 
-    <h3>Category Description</h3>
+  <link rel="stylesheet" href="/css/categoryEdit.css">
 
-    <p>
-      <%= category.description || "No description available." %>
-    </p>
+  <script src="/js/main.js" defer></script>
+
+</head>
+
+<body>
+
+  <div class="category-details">
+
+    <!-- Category name -->
+    <h1><%= category.name %></h1>
+
+    <!-- Category description -->
+    <div class="category-description">
+
+      <h3>Category Description</h3>
+
+      <p>
+        <%= category.description || "No description available." %>
+      </p>
+
+    </div>
+
+    <!-- Category actions -->
+    <div class="category-actions">
+
+      <h3>Category Actions</h3>
+
+      <button type="button" id="open-edit-modal">
+        Edit Category
+      </button>
+
+      <button type="button">
+        Add Item
+      </button>
+
+    </div>
+
+    <!-- Items table placeholder -->
+    <div class="category-items">
+
+      <h3>Items in this Category</h3>
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Item Name</th>
+            <th>Quantity</th>
+            <th>Price</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td colspan="3">
+              Items will appear here.
+            </td>
+          </tr>
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <!-- Edit Category Popup -->
+    <div id="edit-category-modal" class="modal">
+
+      <div class="modal-content">
+
+        <h2>Edit Category</h2>
+
+        <form action="/categories/<%= category.id %>/edit" method="POST">
+
+          <!-- Category name -->
+          <div class="form-group">
+
+            <label for="category-name">
+              Category Name
+            </label>
+
+            <input type="text" id="category-name" name="name" value="<%= category.name %>" required>
+
+          </div>
+
+          <!-- Category description -->
+          <div class="form-group">
+
+            <label for="category-description">
+              Category Description
+            </label>
+
+            <textarea id="category-description" name="description" rows="4"><%= category.description || "" %></textarea>
+
+          </div>
+
+          <!-- Form actions -->
+          <div class="modal-actions">
+
+            <button type="submit">
+              Save Changes
+            </button>
+
+            <button type="button" id="close-edit-modal">
+              Cancel
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+
+    <!-- Back to homepage -->
+    <a href="/">
+      <button type="button">Back to Homepage</button>
+    </a>
 
   </div>
 
-  <!-- Category actions -->
-  <div class="category-actions">
+</body>
 
-    <h3>Category Actions</h3>
-
-    <button type="button">
-      Edit Category
-    </button>
-
-    <button type="button">
-      Add Item
-    </button>
-
-  </div>
-
-  <!-- Items table placeholder -->
-  <div class="category-items">
-
-    <h3>Items in this Category</h3>
-
-    <table>
-
-      <thead>
-        <tr>
-          <th>Item Name</th>
-          <th>Quantity</th>
-          <th>Price</th>
-        </tr>
-      </thead>
-
-      <tbody>
-        <tr>
-          <td colspan="3">
-            Items will appear here.
-          </td>
-        </tr>
-      </tbody>
-
-    </table>
-
-  </div>
-
-  <!-- Back to homepage -->
-  <a href="/">
-    <button type="button">Back to Homepage</button>
-  </a>
-
-</div>
+</html>

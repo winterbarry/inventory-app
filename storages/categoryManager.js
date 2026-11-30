@@ -39,6 +39,22 @@ class CategoryManager {
 
     return new Category(row.id, row.name, row.description);
   }
+
+  async updateCategory(id, categoryData) {
+    const { name, description } = categoryData;
+
+    const query = `
+    UPDATE categories
+    SET name = $1,
+        description = $2
+    WHERE id = $3
+    RETURNING *;
+  `;
+
+    const result = await pool.query(query, [name, description, id]);
+
+    return result.rows[0];
+  }
 }
 
 module.exports = CategoryManager;

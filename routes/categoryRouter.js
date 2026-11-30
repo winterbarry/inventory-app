@@ -19,5 +19,8 @@ module.exports = (categoryManager) => {
   // Display edit category form
   router.get("/:id/edit", controller.showEditCategoryForm);
 
+  // Handle category updates
+  router.post("/:id/edit", controller.updateCategory);
+
   return router;
 };

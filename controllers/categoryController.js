@@ -72,10 +72,29 @@ module.exports = (categoryManager) => {
     }
   };
 
+  const updateCategory = async (req, res) => {
+    try {
+      const id = req.params.id;
+
+      const updatedCategory = await categoryManager.updateCategory(
+        id,
+        req.body,
+      );
+
+      res.render("categories/edit", {
+        category: updatedCategory,
+      });
+    } catch (error) {
+      console.error(error);
+      res.status(500).send("Error updating category");
+    }
+  };
+
   return {
     showNewCategoryForm,
     addCategory,
     showCategory,
     showEditCategoryForm,
+    updateCategory,
   };
 };
