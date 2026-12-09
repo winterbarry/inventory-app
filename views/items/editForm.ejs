@@ -1,0 +1,25 @@
+<h2>Edit Item</h2>
+
+<form id="editItemForm" method="POST">
+
+  <div class="form-group">
+    <label for="editName">Item Name</label>
+    <input type="text" id="editName" name="name" required>
+  </div>
+
+  <div class="form-group">
+    <label for="editPrice">Price</label>
+    <input type="number" id="editPrice" name="price" min="0" step="0.01" required>
+  </div>
+
+  <div class="form-group">
+    <label for="editQuantity">Quantity</label>
+    <input type="number" id="editQuantity" name="quantity" min="0" step="1" required>
+  </div>
+
+  <div class="form-buttons">
+    <button type="button" id="cancelEditItem">Cancel</button>
+    <button type="submit">Save Changes</button>
+  </div>
+
+</form>

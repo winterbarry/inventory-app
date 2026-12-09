@@ -1,0 +1,112 @@
+/* Edit Item Modal */
+.edit-item-modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+
+  justify-content: center;
+  align-items: center;
+}
+
+/* Modal Content */
+.edit-item-modal-content {
+  position: relative;
+  background-color: #fff;
+  width: 90%;
+  max-width: 500px;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Modal Heading */
+.edit-item-modal-content h2 {
+  margin-top: 0;
+  margin-bottom: 25px;
+  text-align: center;
+  color: #333;
+}
+
+/* Form Groups */
+.edit-item-form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+
+.edit-item-form-group label {
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #333;
+}
+
+.edit-item-form-group input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 15px;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.edit-item-form-group input:focus {
+  outline: none;
+  border-color: #4a90e2;
+}
+
+/* Form Buttons */
+.edit-item-form-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.edit-item-form-buttons button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* Cancel Button */
+#cancel-edit-item {
+  background-color: #ddd;
+  color: #333;
+}
+
+#cancel-edit-item:hover {
+  background-color: #ccc;
+}
+
+/* Save Changes Button */
+.edit-item-form-buttons button[type="submit"] {
+  background-color: #287a45;
+  color: #fff;
+}
+
+.edit-item-form-buttons button[type="submit"]:hover {
+  background-color: #206337;
+}
+
+/* Responsive Layout */
+@media (max-width: 480px) {
+  .edit-item-modal-content {
+    width: 85%;
+    padding: 22px;
+  }
+
+  .edit-item-form-buttons {
+    flex-direction: column;
+  }
+
+  .edit-item-form-buttons button {
+    width: 100%;
+  }
+}

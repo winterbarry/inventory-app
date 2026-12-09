@@ -72,7 +72,11 @@
             <td><%= item.name %></td>
             <td><%= item.quantity %></td>
             <td><%= item.price %></td>
-            <td><button type="button">Edit</button></td>
+            <td>
+              <button type="button" class="edit-item-button" data-item-id="<%= item.id %>">
+                Edit
+              </button>
+            </td>
             <td><button type="button">Remove</button></td>
           </tr>
 
@@ -150,6 +154,17 @@
       <div class="modal-content">
 
         <%- include("../items/newForm", { category: category }) %>
+
+      </div>
+
+    </div>
+
+    <!-- Edit Item Popup -->
+    <div id="edit-item-modal" class="modal">
+
+      <div class="modal-content">
+
+        <%- include("../items/editForm", { category: category }) %>
 
       </div>
 
