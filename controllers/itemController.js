@@ -1,0 +1,86 @@
+const itemManager = require("../storages/itemManager");
+
+module.exports = (categoryManager) => {
+  // Display the new item form
+  const getNewItem = async (req, res) => {
+    try {
+      // Get category ID from URL
+      const category_id = req.query.category_id;
+
+      // Retrieve category information
+      const category = await categoryManager.getCategoryById(category_id);
+
+      // Check if category exists
+      if (!category) {
+        return res.status(404).send("Category not found");
+      }
+
+      // Render the form
+      res.render("items/new", {
+        category,
+      });
+    } catch (error) {
+      console.error("Error displaying new item form:", error);
+      res.status(500).send("Unable to display new item form");
+    }
+  };
+
+  // Create a new item
+  const createItem = async (req, res) => {
+    try {
+      // Get form data
+      const { name, quantity, price, category_id } = req.body;
+
+      // Basic validation
+      if (
+        !name ||
+        quantity === undefined ||
+        quantity === "" ||
+        price === undefined ||
+        price === "" ||
+        !category_id
+      ) {
+        return res.status(400).send("Please complete all required fields");
+      }
+
+      // Validate quantity
+      if (!Number.isInteger(Number(quantity)) || Number(quantity) < 0) {
+        return res.status(400).send("Quantity must be a non-negative integer");
+      }
+
+      // Validate price
+      if (!Number.isFinite(Number(price)) || Number(price) < 0) {
+        return res.status(400).send("Price must be a non-negative number");
+      }
+
+      // Check that the category exists
+      const category = await categoryManager.getCategoryById(category_id);
+
+      if (!category) {
+        return res.status(404).send("Category not found");
+      }
+
+      // Create item data object
+      const itemData = {
+        name,
+        quantity: Number(quantity),
+        price: Number(price),
+        category_id: Number(category_id),
+      };
+
+      // Call itemManager to add the item
+      await itemManager.addItem(itemData);
+
+      // Return to the category edit page
+      res.redirect(`/categories/${category_id}/edit`);
+    } catch (error) {
+      console.error("Error creating item:", error);
+      res.status(500).send("Unable to create item");
+    }
+  };
+
+  return {
+    getNewItem,
+    createItem,
+  };
+};

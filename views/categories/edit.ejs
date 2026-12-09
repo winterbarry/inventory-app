@@ -40,7 +40,7 @@
         Edit Category
       </button>
 
-      <button type="button">
+      <button type="button" id="open-add-item-modal">
         Add Item
       </button>
 
@@ -50,7 +50,6 @@
     <div class="category-items">
 
       <h3>Items in this Category</h3>
-
       <table>
 
         <thead>
@@ -58,15 +57,37 @@
             <th>Item Name</th>
             <th>Quantity</th>
             <th>Price</th>
+            <th>Edit</th>
+            <th>Remove</th>
           </tr>
         </thead>
 
         <tbody>
+
+          <% if (items.length > 0) { %>
+
+          <% items.forEach(item => { %>
+
           <tr>
-            <td colspan="3">
-              Items will appear here.
+            <td><%= item.name %></td>
+            <td><%= item.quantity %></td>
+            <td><%= item.price %></td>
+            <td><button type="button">Edit</button></td>
+            <td><button type="button">Remove</button></td>
+          </tr>
+
+          <% }) %>
+
+          <% } else { %>
+
+          <tr>
+            <td colspan="5">
+              No items have been added to this category.
             </td>
           </tr>
+
+          <% } %>
+
         </tbody>
 
       </table>
@@ -118,6 +139,17 @@
           </div>
 
         </form>
+
+      </div>
+
+    </div>
+
+    <!-- Add Item Popup -->
+    <div id="add-item-modal" class="modal">
+
+      <div class="modal-content">
+
+        <%- include("../items/newForm", { category: category }) %>
 
       </div>
 

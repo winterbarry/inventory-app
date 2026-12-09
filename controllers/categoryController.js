@@ -1,3 +1,5 @@
+const itemManager = require("../storages/itemManager");
+
 module.exports = (categoryManager) => {
   // Display the new category form
   const showNewCategoryForm = (req, res) => {
@@ -56,14 +58,19 @@ module.exports = (categoryManager) => {
     try {
       const id = req.params.id;
 
+      // retrieve category
       const category = await categoryManager.getCategoryById(id);
 
       if (!category) {
         return res.status(404).send("Category not found");
       }
 
+      // retrieve items belonging to this category
+      const items = await itemManager.getItemsByCategory(id);
+
       res.render("categories/edit", {
-        category: category,
+        category,
+        items,
       });
     } catch (error) {
       console.error("Error displaying edit category:", error);
