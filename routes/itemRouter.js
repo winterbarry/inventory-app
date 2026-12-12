@@ -13,5 +13,11 @@ module.exports = (categoryManager) => {
   // Submit new item
   router.post("/new", controller.createItem);
 
+  // Display edit item form
+  router.get("/:id/edit", controller.getEditItem);
+
+  // Submit edited item
+  router.post("/:id/edit", controller.updateItem);
+
   return router;
 };

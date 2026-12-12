@@ -15,7 +15,7 @@ module.exports = (categoryManager) => {
         return res.status(404).send("Category not found");
       }
 
-      // Render the form
+      // Render the form, initially hidden
       res.render("items/new", {
         category,
       });
@@ -79,8 +79,98 @@ module.exports = (categoryManager) => {
     }
   };
 
+  // Display the edit item form
+  const getEditItem = async (req, res) => {
+    try {
+      // Get item ID from URL parameters
+      const item_id = req.params.id;
+
+      // Retrieve item information
+      const item = await itemManager.getItemById(item_id);
+
+      // Check if item exists
+      if (!item) {
+        return res.status(404).send("Item not found");
+      }
+
+      // Retrieve the item's category
+      const category = await categoryManager.getCategoryById(item.category_id);
+
+      // Check if category exists
+      if (!category) {
+        return res.status(404).send("Category not found");
+      }
+
+      // Render edit item form
+      res.render("items/edit", {
+        item,
+        category,
+      });
+    } catch (error) {
+      console.error("Error displaying edit item form:", error);
+      res.status(500).send("Unable to display edit item form");
+    }
+  };
+
+  // Update an existing item
+  const updateItem = async (req, res) => {
+    try {
+      // Get item ID from URL parameters
+      const item_id = req.params.id;
+
+      // Get updated form data
+      const { name, quantity, price } = req.body;
+
+      // Basic validation
+      if (
+        !name ||
+        quantity === undefined ||
+        quantity === "" ||
+        price === undefined ||
+        price === ""
+      ) {
+        return res.status(400).send("Please complete all required fields");
+      }
+
+      // Validate quantity
+      if (!Number.isInteger(Number(quantity)) || Number(quantity) < 0) {
+        return res.status(400).send("Quantity must be a non-negative integer");
+      }
+
+      // Validate price
+      if (!Number.isFinite(Number(price)) || Number(price) < 0) {
+        return res.status(400).send("Price must be a non-negative number");
+      }
+
+      // Check that item exists
+      const existingItem = await itemManager.getItemById(item_id);
+
+      if (!existingItem) {
+        return res.status(404).send("Item not found");
+      }
+
+      // Create updated item data object
+      const itemData = {
+        name,
+        quantity: Number(quantity),
+        price: Number(price),
+      };
+
+      // Update item
+      await itemManager.updateItem(item_id, itemData);
+
+      // Return to the item's category edit page
+      res.redirect(`/categories/${existingItem.category_id}/edit`);
+    } catch (error) {
+      console.error("Error updating item:", error);
+      res.status(500).send("Unable to update item");
+    }
+  };
+
   return {
     getNewItem,
     createItem,
+    getEditItem,
+    updateItem,
   };
 };

@@ -73,7 +73,7 @@
             <td><%= item.quantity %></td>
             <td><%= item.price %></td>
             <td>
-              <button type="button" class="edit-item-button" data-item-id="<%= item.id %>">
+              <button type="button" class="edit-item-button" data-item-id="<%= item.id %>" data-item-name="<%= item.name %>" data-item-price="<%= item.price %>" data-item-quantity="<%= item.quantity %>">
                 Edit
               </button>
             </td>
@@ -164,7 +164,7 @@
 
       <div class="modal-content">
 
-        <%- include("../items/editForm", { category: category }) %>
+        <%- include("../items/editForm") %>
 
       </div>
 

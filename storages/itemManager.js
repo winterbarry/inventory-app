@@ -84,25 +84,18 @@ const addItem = async (itemData) => {
 
 // Update an existing item
 const updateItem = async (id, itemData) => {
-  const { name, quantity, price, category_id } = itemData;
+  const { name, quantity, price } = itemData;
 
   const query = `
     UPDATE items
     SET name = $1,
         quantity = $2,
-        price = $3,
-        category_id = $4
-    WHERE id = $5
+        price = $3
+    WHERE id = $4
     RETURNING *;
   `;
 
-  const result = await pool.query(query, [
-    name,
-    quantity,
-    price,
-    category_id,
-    id,
-  ]);
+  const result = await pool.query(query, [name, quantity, price, id]);
 
   if (result.rows.length === 0) {
     return null;

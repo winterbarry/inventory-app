@@ -4,9 +4,7 @@
 
 // Get modal elements
 const editModal = document.getElementById("edit-category-modal");
-
 const openEditModal = document.getElementById("open-edit-modal");
-
 const closeEditModal = document.getElementById("close-edit-modal");
 
 // Open modal
@@ -29,9 +27,7 @@ if (closeEditModal && editModal) {
 
 // Get modal elements
 const addItemModal = document.getElementById("add-item-modal");
-
 const openAddItemModal = document.getElementById("open-add-item-modal");
-
 const closeAddItemModal = document.getElementById("close-add-item-modal");
 
 // Open modal
@@ -55,25 +51,40 @@ if (closeAddItemModal && addItemModal) {
 // Get modal elements
 const editItemModal = document.getElementById("edit-item-modal");
 
+const editItemForm = document.getElementById("editItemForm");
+
 const cancelEditItem = document.getElementById("cancelEditItem");
 
-// Get all Edit Item buttons
+// Get form fields
+const editName = document.getElementById("editName");
+const editPrice = document.getElementById("editPrice");
+const editQuantity = document.getElementById("editQuantity");
+
+// Get edit buttons
 const openEditItemButtons = document.querySelectorAll(".edit-item-button");
 
-// Open Edit Item modal
-openEditItemButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    // Get selected item's ID
-    const itemId = button.dataset.itemId;
+// Open and populate edit modal
+if (editItemModal && editItemForm && editName && editPrice && editQuantity) {
+  openEditItemButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      // Get item ID
+      const itemId = button.dataset.itemId;
 
-    console.log("Selected item ID:", itemId);
+      // Populate form fields
+      editName.value = button.dataset.itemName;
+      editPrice.value = button.dataset.itemPrice;
+      editQuantity.value = button.dataset.itemQuantity;
 
-    // Display modal
-    editItemModal.style.display = "flex";
+      // Set form action
+      editItemForm.action = `/items/${itemId}/edit`;
+
+      // Display modal
+      editItemModal.style.display = "flex";
+    });
   });
-});
+}
 
-// Close Edit Item modal
+// Close edit modal
 if (cancelEditItem && editItemModal) {
   cancelEditItem.addEventListener("click", () => {
     editItemModal.style.display = "none";
