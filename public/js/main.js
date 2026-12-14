@@ -90,3 +90,31 @@ if (cancelEditItem && editItemModal) {
     editItemModal.style.display = "none";
   });
 }
+
+// =====================================
+// REMOVE ITEM MODAL
+// =====================================
+
+// Get modal elements
+const removeItemModal = document.getElementById("delete-modal");
+
+const cancelDelete = document.getElementById("cancel-delete");
+
+// Get remove buttons
+const removeItemButtons = document.querySelectorAll(".remove-item-button");
+
+// Open remove modal
+if (removeItemModal) {
+  removeItemButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      removeItemModal.style.display = "flex";
+    });
+  });
+}
+
+// Close remove modal
+if (cancelDelete && removeItemModal) {
+  cancelDelete.addEventListener("click", () => {
+    removeItemModal.style.display = "none";
+  });
+}

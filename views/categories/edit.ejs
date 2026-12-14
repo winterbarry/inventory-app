@@ -77,7 +77,11 @@
                 Edit
               </button>
             </td>
-            <td><button type="button">Remove</button></td>
+            <td>
+              <button type="button" class="remove-item-button" data-item-id="<%= item.id %>">
+                Remove
+              </button>
+            </td>
           </tr>
 
           <% }) %>
@@ -169,6 +173,9 @@
       </div>
 
     </div>
+
+    <!-- Remove Item Popup -->
+    <%- include("../items/removeItem") %>
 
     <!-- Back to homepage -->
     <a href="/">
