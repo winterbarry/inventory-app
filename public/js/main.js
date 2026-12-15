@@ -97,16 +97,23 @@ if (cancelEditItem && editItemModal) {
 
 // Get modal elements
 const removeItemModal = document.getElementById("delete-modal");
-
 const cancelDelete = document.getElementById("cancel-delete");
+const confirmDelete = document.getElementById("confirm-delete");
 
 // Get remove buttons
 const removeItemButtons = document.querySelectorAll(".remove-item-button");
+
+// Store ID of item selected for removal
+let selectedItemId = null;
 
 // Open remove modal
 if (removeItemModal) {
   removeItemButtons.forEach((button) => {
     button.addEventListener("click", () => {
+      // Get selected item's ID
+      selectedItemId = button.dataset.itemId;
+
+      // Display modal
       removeItemModal.style.display = "flex";
     });
   });
@@ -116,5 +123,38 @@ if (removeItemModal) {
 if (cancelDelete && removeItemModal) {
   cancelDelete.addEventListener("click", () => {
     removeItemModal.style.display = "none";
+
+    // Clear selected item ID
+    selectedItemId = null;
+  });
+}
+
+// Confirm item deletion
+if (confirmDelete && removeItemModal) {
+  confirmDelete.addEventListener("click", () => {
+    // Ensure an item has been selected
+    if (!selectedItemId) {
+      return;
+    }
+
+    // Send POST request to itemRouter
+    fetch(`/items/${selectedItemId}/delete`, {
+      method: "POST",
+    })
+      .then((response) => {
+        // Navigate to redirected category edit page
+        if (response.redirected) {
+          window.location.href = response.url;
+          return;
+        }
+
+        // Handle unsuccessful response
+        if (!response.ok) {
+          throw new Error("Unable to remove item");
+        }
+      })
+      .catch((error) => {
+        console.error("Error removing item:", error);
+      });
   });
 }

@@ -19,5 +19,8 @@ module.exports = (categoryManager) => {
   // Submit edited item
   router.post("/:id/edit", controller.updateItem);
 
+  // delete item
+  router.post("/:id/delete", controller.deleteItem);
+
   return router;
 };

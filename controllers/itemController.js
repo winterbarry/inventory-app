@@ -167,10 +167,39 @@ module.exports = (categoryManager) => {
     }
   };
 
+  // Delete existing item
+  const deleteItem = async (req, res) => {
+    try {
+      // get item id from URL parameters
+      const item_id = req.params.id;
+
+      // Retrieve the item
+      const existingItem = await itemManager.getItemById(item_id);
+
+      // Check whether the item exists
+      if (!existingItem) {
+        return res.status(404).send("Item not found");
+      }
+
+      // Store the item's category ID before deletion
+      const category_id = existingItem.category_id;
+
+      // Delete the item
+      await itemManager.deleteItem(item_id);
+
+      // use the category ID to return to category edit page
+      res.redirect(`/categories/${category_id}/edit`);
+    } catch (error) {
+      console.error("Error deleting item:", error);
+      res.status(500).send("Unable to delete item");
+    }
+  };
+
   return {
     getNewItem,
     createItem,
     getEditItem,
     updateItem,
+    deleteItem,
   };
 };
