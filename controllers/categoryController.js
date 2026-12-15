@@ -33,20 +33,25 @@ module.exports = (categoryManager) => {
     }
   };
 
-  //Display individual categories
+  // Display individual categories
   const showCategory = async (req, res) => {
     try {
       const id = req.params.id;
 
+      // Retrieve category information
       const category = await categoryManager.getCategoryById(id);
 
       if (!category) {
         return res.status(404).send("Category not found");
       }
 
-      // render category details page
+      // Retrieve items belonging to this category
+      const items = await itemManager.getItemsByCategory(id);
+
+      // Render category details page
       res.render("categories/view", {
-        category: category,
+        category,
+        items,
       });
     } catch (error) {
       console.error(error);
