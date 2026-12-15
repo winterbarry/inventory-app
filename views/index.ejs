@@ -43,12 +43,6 @@
           <span>Active categories</span>
         </div>
 
-        <div class="overview-card">
-          <h3>LOW STOCK ITEMS</h3>
-          <p class="overview-number">12</p>
-          <span>Need attention</span>
-        </div>
-
       </div>
     </section>
 
@@ -84,12 +78,10 @@
             View Category
           </a>
 
-          <!-- ? -->
           <a href="/categories/<%= category.id %>/edit" class="btn btn-edit">
             Edit
           </a>
 
-          <!-- ? -->
           <form action="/categories/<%= category.id %>/delete" method="POST" onsubmit="return confirm('Are you sure you want to delete this category?');">
 
             <button type="submit" class="btn btn-delete">

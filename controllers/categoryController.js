@@ -102,11 +102,36 @@ module.exports = (categoryManager) => {
     }
   };
 
+  const deleteCategory = async (req, res) => {
+    try {
+      // Get category ID from URL parameters
+      const category_id = req.params.id;
+
+      // Check whether the category exists
+      const existingCategory =
+        await categoryManager.getCategoryById(category_id);
+
+      if (!existingCategory) {
+        return res.status(404).send("Category not found");
+      }
+
+      // Delete the category
+      await categoryManager.deleteCategory(category_id);
+
+      // Return to homepage
+      res.redirect("/");
+    } catch (error) {
+      console.error("Error deleting category:", error);
+      res.status(500).send("Unable to delete category");
+    }
+  };
+
   return {
     showNewCategoryForm,
     addCategory,
     showCategory,
     showEditCategoryForm,
     updateCategory,
+    deleteCategory,
   };
 };

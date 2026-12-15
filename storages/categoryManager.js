@@ -55,6 +55,19 @@ class CategoryManager {
 
     return result.rows[0];
   }
+
+  // Delete an existing category
+  async deleteCategory(id) {
+    const query = `
+    DELETE FROM categories
+    WHERE id = $1
+    RETURNING *;
+  `;
+
+    const result = await pool.query(query, [id]);
+
+    return result.rows[0] || null;
+  }
 }
 
 module.exports = CategoryManager;

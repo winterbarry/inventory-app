@@ -22,5 +22,8 @@ module.exports = (categoryManager) => {
   // Handle category updates
   router.post("/:id/edit", controller.updateCategory);
 
+  // Delete a category
+  router.post("/:id/delete", controller.deleteCategory);
+
   return router;
 };
