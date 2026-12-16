@@ -1,1 +1,4 @@
 .env
+*.dump
+*.sql
+node_modules/
