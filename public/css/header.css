@@ -5,5 +5,12 @@
   align-items: center;
   text-align: center;
   padding: 20px;
-  border: 1px solid #ddd;
+  background-color: #fc9e42;
+  color: #1e1e1e;
+  border: 1px solid #fc9e42;
+}
+
+.main-header h1,
+.main-header p {
+  color: #1e1e1e;
 }

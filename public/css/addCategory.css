@@ -1,0 +1,119 @@
+/* Page Background */
+body {
+  min-height: 100vh;
+  margin: 0;
+  background-color: #fff8f0;
+  color: #55434a;
+  font-family: Arial, sans-serif;
+}
+
+/* Main Content */
+.main-content {
+  min-height: 65vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+  box-sizing: border-box;
+}
+
+/* Category Form Section */
+.category-form-section {
+  width: 90%;
+  max-width: 500px;
+  padding: 30px;
+  background-color: #ffffff;
+  border: 1px solid #eadbd5;
+  border-radius: 8px;
+  box-shadow: 0 5px 20px rgba(85, 67, 74, 0.1);
+}
+
+/* Form Header */
+.form-header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.form-header h2 {
+  color: #713b4b;
+}
+
+.form-header p {
+  color: #55434a;
+}
+
+/* Form Groups */
+.form-group {
+  margin-bottom: 20px;
+}
+
+/* Labels */
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #713b4b;
+  font-weight: bold;
+}
+
+/* Input Fields */
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  box-sizing: border-box;
+  border: 1px solid #eadbd5;
+  border-radius: 5px;
+  background-color: #fff8f0;
+  color: #55434a;
+  font-family: Arial, sans-serif;
+  font-size: 1rem;
+}
+
+/* Input Focus */
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #fc9e42;
+  box-shadow: 0 0 5px rgba(252, 158, 66, 0.3);
+}
+
+/* Form Buttons */
+.form-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+/* Shared Button Styling */
+.cancel-btn,
+.submit-btn {
+  display: inline-block;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+/* Cancel Button */
+.cancel-btn {
+  background-color: #8ec4b4;
+  color: #1e1e1e;
+}
+
+.cancel-btn:hover {
+  background-color: #73ad9c;
+}
+
+/* Submit Button */
+.submit-btn {
+  background-color: #713b4b;
+  color: #ffffff;
+}
+
+.submit-btn:hover {
+  background-color: #592d3b;
+}

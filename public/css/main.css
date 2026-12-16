@@ -1,51 +1,176 @@
+/* Main Dashboard */
+body {
+  background-color: #fff8f0;
+  color: #55434a;
+}
+
 /* Main Section */
-.main-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
+.dashboard {
   padding: 30px 20px;
+  background-color: #fff8f0;
 }
 
 /* Dashboard Introduction */
 .dashboard-intro {
   text-align: center;
   margin-bottom: 30px;
-  border: 1px solid #ddd;
+  padding: 25px;
+  background-color: #ffffff;
+  border: 1px solid #eadbd5;
+  border-radius: 8px;
+}
+
+.dashboard-intro h1 {
+  color: #713b4b;
+}
+
+.dashboard-intro p {
+  color: #55434a;
 }
 
 /* Inventory Overview */
 .inventory-overview {
   text-align: center;
   margin-bottom: 30px;
-  border: 1px solid #ddd;
 }
 
-/* Inventory Overview */
-.inventory-overview-heading {
-  text-align: center;
-  margin-bottom: 30px;
-  border: 1px solid #ddd;
+.overview-cards {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
 }
 
-/* Individual Inventory Cards */
-.inventory-card {
-  padding: 20px;
+/* Individual Overview Cards */
+.overview-card {
+  padding: 25px;
+  min-width: 200px;
+  background-color: #ffffff;
   text-align: center;
-  border: 1px solid #ddd;
+  border: 1px solid #eadbd5;
   border-radius: 8px;
 }
 
+.overview-card h3 {
+  color: #713b4b;
+}
+
+.overview-number {
+  color: #fc9e42;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.overview-card span {
+  color: #55434a;
+}
+
+/* Categories Heading */
 .categories-header {
-  text-align: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   margin-bottom: 30px;
-  border: 1px solid #ddd;
+  padding: 20px;
+  background-color: #ffffff;
+  border: 1px solid #eadbd5;
+  border-radius: 8px;
+}
+
+.categories-header h2 {
+  color: #713b4b;
+}
+
+.categories-header p {
+  color: #55434a;
+}
+
+/* Category Grid */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
 }
 
 /* Individual Category Cards */
 .category-card {
   padding: 25px;
   text-align: center;
-  border: 1px solid #ddd;
+  background-color: #ffffff;
+  border: 1px solid #eadbd5;
   border-radius: 8px;
+}
+
+.category-card h3 {
+  color: #713b4b;
+}
+
+.category-description {
+  color: #55434a;
+}
+
+.product-count {
+  color: #713b4b;
+  font-weight: bold;
+}
+
+/* Category Actions */
+.category-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 5px;
+  text-decoration: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* Primary Button */
+.btn-primary {
+  background-color: #713b4b;
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: #592d3b;
+}
+
+/* View Button */
+.btn-view {
+  background-color: #8ec4b4;
+  color: #1e1e1e;
+}
+
+/* Edit Button */
+.btn-edit {
+  background-color: #fc9e42;
+  color: #1e1e1e;
+}
+
+/* Delete Button */
+.btn-delete {
+  background-color: #713b4b;
+  color: #ffffff;
+}
+
+/* Button Hover Effects */
+.btn-view:hover {
+  background-color: #73ad9c;
+}
+
+.btn-edit:hover {
+  background-color: #e58a2e;
+}
+
+.btn-delete:hover {
+  background-color: #592d3b;
 }

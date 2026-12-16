@@ -1,0 +1,277 @@
+/* Main Category Details Container */
+.category-details {
+  max-width: 1000px;
+  width: 90%;
+  margin: 40px auto;
+  padding: 30px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+  box-sizing: border-box;
+}
+
+/* Category Heading */
+.category-details > h1 {
+  color: #713b4b;
+  text-align: center;
+  font-size: 2rem;
+  margin: 0;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #e35252;
+  width: 100%;
+}
+
+/* Section Headings */
+.category-details h3 {
+  color: #713b4b;
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+/* Category Description */
+.category-description {
+  width: 100%;
+  text-align: center;
+  padding: 20px;
+  background-color: #fff5f5;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.category-description p {
+  color: #444;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Category Actions */
+.category-actions {
+  width: 100%;
+  text-align: center;
+  padding: 20px;
+  background-color: #fff5f5;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.category-actions button {
+  background-color: #e35252;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 20px;
+  margin: 5px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.category-actions button:hover {
+  background-color: #713b4b;
+}
+
+/* Category Items Section */
+.category-items {
+  width: 100%;
+  text-align: center;
+  padding: 20px;
+  background-color: #fff5f5;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.category-items table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  background-color: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Table Headings */
+.category-items th {
+  background-color: #713b4b;
+  color: #fff;
+  padding: 14px 10px;
+  text-align: center;
+}
+
+/* Table Content */
+.category-items td {
+  padding: 12px 10px;
+  text-align: center;
+  color: #444;
+  border-bottom: 1px solid #eee;
+}
+
+/* Alternate Table Rows */
+.category-items tbody tr:nth-child(even) {
+  background-color: #fff5f5;
+}
+
+.category-items tbody tr:hover {
+  background-color: #fce5e5;
+}
+
+/* Table Buttons */
+.category-items button {
+  background-color: #e35252;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  padding: 7px 14px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.category-items button:hover {
+  background-color: #713b4b;
+}
+
+/* Modal Background */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  justify-content: center;
+  align-items: center;
+}
+
+/* Modal Content */
+.modal-content {
+  background-color: #fff;
+  width: 90%;
+  max-width: 450px;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  box-sizing: border-box;
+}
+
+.modal-content h2 {
+  color: #713b4b;
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+/* Modal Form Groups */
+.modal-content .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.modal-content label {
+  color: #713b4b;
+  font-weight: 600;
+}
+
+.modal-content input,
+.modal-content textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+.modal-content input:focus,
+.modal-content textarea:focus {
+  outline: none;
+  border-color: #e35252;
+  box-shadow: 0 0 4px rgba(227, 82, 82, 0.3);
+}
+
+/* Modal Actions */
+.modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.modal-actions button {
+  background-color: #e35252;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.modal-actions button:hover {
+  background-color: #713b4b;
+}
+
+/* Back to Homepage Button */
+.category-details > a {
+  text-decoration: none;
+}
+
+.category-details > a button {
+  background-color: #713b4b;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 11px 22px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.category-details > a button:hover {
+  background-color: #e35252;
+}
+
+/* Responsive Layout */
+@media (max-width: 650px) {
+  .category-details {
+    width: 95%;
+    padding: 15px;
+    margin: 20px auto;
+  }
+
+  .category-items {
+    overflow-x: auto;
+  }
+
+  .category-items table {
+    min-width: 550px;
+  }
+
+  .category-actions button {
+    width: 100%;
+    margin: 5px 0;
+  }
+
+  .modal-content {
+    padding: 20px;
+  }
+
+  .modal-actions {
+    flex-direction: column;
+  }
+
+  .modal-actions button {
+    width: 100%;
+  }
+}

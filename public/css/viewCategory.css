@@ -1,0 +1,156 @@
+/* Main Category Details Section */
+.category-details {
+  max-width: 850px;
+  margin: 40px auto;
+  padding: 30px;
+  background-color: #fff8f6;
+  border: 1px solid #e8d5d2;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(113, 59, 75, 0.12);
+  text-align: center;
+}
+
+/* Category Name */
+.category-details h1 {
+  color: #713b4b;
+  font-size: 2rem;
+  margin-bottom: 25px;
+}
+
+/* Section Headings */
+.category-details h3 {
+  color: #713b4b;
+  margin-bottom: 12px;
+  font-size: 1.2rem;
+}
+
+/* Category Description */
+.category-description {
+  margin-bottom: 30px;
+  padding: 20px;
+  background-color: #ffffff;
+  border: 1px solid #e8d5d2;
+  border-radius: 8px;
+}
+
+.category-description p {
+  color: #555;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Category Items Section */
+.category-items {
+  margin-bottom: 30px;
+}
+
+.category-items table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Table Headings */
+.category-items th {
+  background-color: #e35252;
+  color: #ffffff;
+  padding: 14px;
+  font-weight: 600;
+}
+
+/* Table Cells */
+.category-items td {
+  padding: 12px;
+  color: #444;
+  border-bottom: 1px solid #eee;
+}
+
+/* Alternating Table Rows */
+.category-items tbody tr:nth-child(even) {
+  background-color: #fff1ee;
+}
+
+/* Table Hover Effect */
+.category-items tbody tr:hover {
+  background-color: #fce1dd;
+}
+
+/* Back to Homepage Button */
+.category-details a button {
+  background-color: #713b4b;
+  color: #ffffff;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.category-details a button:hover {
+  background-color: #e35252;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .category-details {
+    margin: 20px 12px;
+    padding: 20px 12px;
+  }
+
+  .category-details h1 {
+    font-size: 1.6rem;
+  }
+
+  .category-items {
+    overflow-x: auto;
+  }
+
+  .category-items table {
+    min-width: 450px;
+  }
+}
+
+/* Category Items Table */
+.category-items table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  background-color: #ffffff;
+}
+
+/* Table Headings and Cells */
+.category-items th,
+.category-items td {
+  width: 33.33%;
+  padding: 14px 10px;
+  text-align: center;
+  vertical-align: middle;
+  box-sizing: border-box;
+}
+
+/* Table Headings */
+.category-items th {
+  background-color: #e35252;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Table Content */
+.category-items td {
+  color: #444;
+  border-bottom: 1px solid #eee;
+}
+
+/* Alternating Table Rows */
+.category-items tbody tr:nth-child(even) {
+  background-color: #fff1ee;
+}
+
+/* Table Hover Effect */
+.category-items tbody tr:hover {
+  background-color: #fce1dd;
+}

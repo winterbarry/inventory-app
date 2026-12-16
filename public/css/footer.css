@@ -1,5 +1,13 @@
+/* Main Footer */
 .main-footer {
   text-align: center;
   margin-bottom: 30px;
-  border: 1px solid #ddd;
+  padding: 15px;
+  background-color: #713b4b;
+  border: 1px solid #713b4b;
+}
+
+.main-footer h3,
+.main-footer p {
+  color: #8ec4b4;
 }
